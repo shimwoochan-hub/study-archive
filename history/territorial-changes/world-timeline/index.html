@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세계 제국과 영토 변화 | Study Archive</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--ink:#202b3c;--muted:#68778b;--line:#e1e7ef;--blue:#315efb;--panel:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(125deg,#14243b,#31578b);color:#fff;padding:34px 22px}header .inner,main,footer{max-width:1180px;margin:auto}header p{color:#d9e5f6;line-height:1.65;max-width:760px}h1{margin:0 0 8px;font-size:clamp(26px,4vw,40px)}main{padding:24px 18px}.back{color:#315efb;text-decoration:none;font-size:14px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:16px;margin-top:16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.maphead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.maphead strong{font-size:18px}#map{height:510px;background:#eaf0f5}.timeline{padding:18px}.year{font-size:32px;font-weight:750;font-variant-numeric:tabular-nums}.muted{color:var(--muted);font-size:13px;line-height:1.6}.range{width:100%;accent-color:var(--blue);margin:14px 0}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.button{border:0;border-radius:9px;padding:10px 14px;background:#eaf0fa;color:#23344f;font:inherit;cursor:pointer}.button.primary{background:var(--blue);color:#fff}.side{padding:18px}.side h2{font-size:18px;margin:0 0 12px}.era{padding:13px 0;border-bottom:1px solid var(--line)}.era:last-child{border:0}.era strong{display:block;margin-bottom:3px}.status{display:inline-block;padding:4px 8px;border-radius:30px;background:#fff4d9;color:#76520a;font-size:11px;font-weight:700}.notice{margin-top:16px;background:#f7f9fc;border:1px solid var(--line);padding:13px;border-radius:12px;font-size:13px;line-height:1.65;color:#536174}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}footer{padding:0 18px 30px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}#map{height:420px}}
+</style></head>
+<body>
+<header><div class="inner"><div style="font-size:12px;letter-spacing:.12em;opacity:.8">STUDY ARCHIVE · HISTORY</div><h1>세계 제국과 영토 변화 지도</h1><p>기원전 500년부터 서기 2000년까지, 국가와 제국의 흥망 및 영토 변화를 시간축으로 탐색하는 역사 지도 프로젝트입니다.</p></div></header>
+<main><a class="back" href="../../../">← Study Archive 메인</a>
+<div class="layout">
+<section class="panel"><div class="maphead"><strong>세계 지도</strong><span class="status">역사 경계 데이터 구축 중</span></div><div id="map" role="img" aria-label="세계 지도"></div><div class="timeline"><div class="year" id="year">서기 1200년</div><div class="muted" id="period">중세 · 몽골 제국의 등장과 유라시아 정세 변화</div><input class="range" id="slider" type="range" min="-500" max="2000" step="25" value="1200"><div class="ticks"><span>기원전 500년</span><span>서기 0년</span><span>서기 1000년</span><span>서기 2000년</span></div><div class="buttons"><button class="button primary" id="play">▶ 자동 재생</button><button class="button" id="prev">− 25년</button><button class="button" id="next">+ 25년</button><button class="button" id="reset">초기화</button></div></div></section>
+<aside class="panel side"><h2>시대별 탐색</h2>
+<div class="era"><strong>고대 · 기원전 500~서기 500년</strong><div class="muted">페르시아, 헬레니즘 세계, 로마, 한 제국 등</div></div>
+<div class="era"><strong>중세 · 500~1500년</strong><div class="muted">비잔틴, 이슬람 칼리파국, 몽골, 명 등</div></div>
+<div class="era"><strong>근세 · 1500~1800년</strong><div class="muted">오스만, 무굴, 청, 유럽 해양 제국 등</div></div>
+<div class="era"><strong>근현대 · 1800~2000년</strong><div class="muted">식민 제국의 확장·해체, 독립국과 현대 국경의 형성</div></div>
+<div class="notice"><b>역사 자료 원칙</b><br>현재 지도 경계를 과거의 국경처럼 오인하지 않도록 합니다. 역사적 영토는 시대별 출처가 확인된 지리 데이터로 별도 표시하고, 직접 지배·종속·영향권 및 경계의 불확실성을 구분합니다.</div>
+<div class="notice"><b>현재 단계</b><br>이 페이지는 지도와 시간축의 기본 인터페이스입니다. 아직 역사적 영토 경계 레이어는 연결하지 않았으며, 출처가 검증된 GeoJSON 데이터가 준비되면 시대별로 표시하도록 확장합니다.</div>
+</aside></div></main>
+<footer>지도 타일은 OpenStreetMap 기반 제공자를 사용합니다. 역사 경계 데이터와 설명에는 별도 출처·라이선스를 기록합니다.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map',{worldCopyJump:true}).setView([25,10],2);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:7}).addTo(map);
+const slider=document.getElementById('slider'),yearEl=document.getElementById('year'),period=document.getElementById('period'),play=document.getElementById('play');
+const eras=[[-500, '고대 · 페르시아와 지중해 세계의 여러 세력'],[0,'고대 · 로마와 한 제국이 번성하던 시기'],[500,'고대 말기·중세 초입 · 후기 고대의 정치 질서'],[1000,'중세 · 유라시아와 아프리카의 여러 왕조와 교역권'],[1200,'중세 · 몽골 제국의 등장과 유라시아 정세 변화'],[1500,'근세 · 대륙 제국과 해양 팽창의 시대'],[1800,'근현대 · 제국주의와 산업화의 시대'],[1900,'근현대 · 세계대전과 제국의 해체'],[2000,'현대 · 현대 국가 체제']];
+function label(y){return y<0?'기원전 '+Math.abs(y)+'년':'서기 '+y+'년'}
+function update(){const y=+slider.value;yearEl.textContent=label(y);let e=eras[0];for(const item of eras){if(y>=item[0])e=item}period.textContent=e[1];}
+slider.addEventListener('input',update);
+document.getElementById('prev').onclick=()=>{slider.value=Math.max(-500,+slider.value-25);update()};
+document.getElementById('next').onclick=()=>{slider.value=Math.min(2000,+slider.value+25);update()};
+document.getElementById('reset').onclick=()=>{stop();slider.value=1200;update()};
+let timer=null;function stop(){if(timer){clearInterval(timer);timer=null}play.textContent='▶ 자동 재생'}
+play.onclick=()=>{if(timer){stop();return}play.textContent='Ⅱ 일시정지';timer=setInterval(()=>{if(+slider.value>=2000){stop();return}slider.value=+slider.value+25;update()},700)};
+update();
+</script></body></html>
